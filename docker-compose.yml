@@ -1,0 +1,16 @@
+services:
+  agent:
+    image: python:3.13-slim
+    container_name: agent
+    volumes:
+      - .:/agent
+    working_dir: /agent
+    command: tail -f /dev/null
+    restart: unless-stopped
+
+  ollama:
+    image: ollama/ollama:latest
+    container_name: ollama
+    ports:
+      - "11434:11434"
+    restart: unless-stopped
